@@ -55,6 +55,24 @@ h1{font-family:'Space Grotesk';font-size:clamp(28px,3.6vw,46px);line-height:1;le
 .nav button .hoy{position:absolute;top:-8px;right:8px;font-size:10px;font-weight:900;padding:2px 7px;border-radius:7px;background:var(--d);color:#140b2a}
 .lock{display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:18px;margin-bottom:16px;font-weight:800;font-size:16px;background:rgba(250,204,21,.14);border:1.5px solid rgba(250,204,21,.5);color:#fde68a}
 .lock[hidden]{display:none}
+.guia{display:block}
+.guia b{display:block;font-size:17px;margin-bottom:10px;color:#fde68a}
+.guia ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.guia li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25);font-size:14.5px;color:#fff;font-weight:700}
+.guia li span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--d);color:#140b2a;font-weight:900}
+.sig{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-radius:18px;margin-bottom:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 30%,transparent),rgba(255,255,255,.05));border:1.5px solid color-mix(in srgb,var(--acc) 60%,transparent);font-size:15.5px;animation:in .4s}
+.sig[hidden]{display:none}
+.sig button,.next,.exp{padding:12px 18px;border-radius:14px;font-weight:900;min-height:48px;background:#fff;color:#140b2a}
+.next{width:100%;margin-top:4px;background:linear-gradient(90deg,var(--acc),var(--b));color:#fff;font-size:16px}
+.exp{background:linear-gradient(90deg,var(--d),#fb923c);font-size:14px;white-space:nowrap}
+.f.foco{animation:foco 1.6s}
+@keyframes foco{0%,60%{box-shadow:0 0 0 4px var(--d);border-radius:14px}}
+.expo{background:#fff;color:#1f1b2b;border-radius:18px;padding:22px;font-family:'Lora',serif;line-height:1.6;max-height:60vh;overflow:auto}
+.expo h1{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:8px}
+.expo h2{font-family:Inter,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#7e22ce;margin:14px 0 6px}
+.expo table{border-collapse:collapse;width:100%;font-family:Inter,sans-serif;font-size:13px}
+.expo td,.expo th{border:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}
+.expo-bt{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 .mision{display:none;animation:in .45s cubic-bezier(.2,.8,.2,1)}
 .mision.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(16px)}}
@@ -251,6 +269,8 @@ const M=CFG.misiones;
 const CAMPOS=M.flatMap(m=>m.campos);
 
 /* ── estructura ── */
+const EXP_LABEL={invitacion:'Copiar mis textos para Canva',infografia:'Copiar mis textos para Canva',cine:'Copiar mi escaleta para Docs',ensayo:'Copiar mi ensayo para Docs'}[CFG.previa];
+const EXP_DESTINO={invitacion:'Canva',infografia:'Canva',cine:'Google Docs',ensayo:'Google Docs'}[CFG.previa];
 const nombreAula=AULA==='sec2a'?'2.° Secundaria A':AULA==='sec2b'?'2.° Secundaria B':CFG.label;
 $('#app').innerHTML=`<div class="wrap">
   <header>
@@ -262,18 +282,21 @@ $('#app').innerHTML=`<div class="wrap">
       <div class="sync" id="sync"><i></i><span>Elige tu nombre para empezar</span></div></div>
   </header>
   <nav class="nav" id="nav" aria-label="Misiones">${M.map((m,i)=>`<button type="button" data-m="${m.id}"><span class="em">${m.em}</span>${esc(m.t)}<span class="pc" data-pc="${m.id}">0%</span>${esDeHoy(m)?'<span class="hoy">📍 HOY</span>':''}</button>`).join('')}<button type="button" data-m="galeria"><span class="em">👀</span>Galería del salón</button></nav>
-  <main><div class="lock" id="lock">👆 Para trabajar, primero elige tu nombre arriba. Así tu trabajo queda guardado a tu nombre.</div>
+  <main><div class="lock guia" id="lock"><b>¿Cómo funciona? Es muy fácil:</b><ol>
+      <li><span>1</span>Elige tu nombre arriba 👆</li><li><span>2</span>Llena la misión marcada «📍 HOY»</li>
+      <li><span>3</span>Mira tu trabajo crecer ✨</li><li><span>4</span>Cuando esté listo: «📋 ${esc(EXP_LABEL)}»</li></ol></div>
+    <div class="sig" id="sig" hidden></div>
     ${M.map((m,i)=>`<section class="mision" id="m-${m.id}">
       <div class="mhead" data-em="${m.em}"><div class="kick">Misión ${i+1} de ${M.length} · ${esc(m.s)}${esDeHoy(m)?' · 📍 de esta semana':''}</div><h2>${m.em} ${esc(m.t)}</h2><p>${esc(m.d)}</p><div class="bar"><i data-bar="${m.id}" style="width:0"></i></div></div>
       <div class="profe"><span style="font-size:22px">👩‍🏫</span><div><b>Pista de la profesora:</b> ${esc(m.profe)}</div></div>
-      <div class="box">${m.campos.map(campoHTML).join('')}</div></section>`).join('')}
+      <div class="box">${m.campos.map(campoHTML).join('')}</div>${i<M.length-1?`<button type="button" class="next" data-next="${M[i+1].id}">Siguiente misión: ${M[i+1].em} ${esc(M[i+1].t)} →</button>`:`<button type="button" class="next" data-exportar="1">📋 ${esc(EXP_LABEL)}</button>`}</section>`).join('')}
     <section class="mision" id="m-galeria">
       <div class="mhead" data-em="👀"><div class="kick">Galería del salón</div><h2>👀 Lo que está haciendo el salón</h2><p>Toca un trabajo para verlo. Inspírate, no copies.</p></div>
       <div class="tools"><button type="button" id="profeBtn">🔑 Profesora</button><button type="button" id="csvBtn" hidden>⬇️ CSV: valores actuales</button><button type="button" id="histBtn" hidden>⬇️ CSV: historial completo</button></div>
       <div class="gal" id="gal"><p class="tip">Cargando…</p></div></section>
   </main>
   <aside class="preview" id="preview">
-    <div class="pv-head"><div><b>✨ Así se ve tu trabajo</b><br><small>Lo que aún no llenas se ve en gris (es un ejemplo).</small></div><button type="button" class="cerrar" id="pvClose" style="display:none">✕</button></div>
+    <div class="pv-head"><div><b>✨ Así se ve tu trabajo</b><br><small>Lo que aún no llenas se ve en gris (es un ejemplo).</small></div><button type="button" class="exp" data-exportar="1">📋 ${esc(EXP_LABEL)}</button><button type="button" class="cerrar" id="pvClose" style="display:none">✕</button></div>
     <div class="pv" id="pv"></div>
   </aside>
 </div>
@@ -328,6 +351,8 @@ function lector(S,conEjemplo){
   };
 }
 const REAL=/(\d[\s-]?){7,}|@\S+\.\S+/;
+/* Une frases del alumno tras un conector: «En primer lugar, permite…» (respeta siglas como «UNESCO»). */
+const min=s=>{s=String(s||'').trim();return /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(s)?s[0].toLowerCase()+s.slice(1):s;};
 
 /* ── vistas previas por tipo de producto ── */
 const TEMAS={dino:['🦖','🦕','🌋','🥚'],espacio:['🚀','🪐','⭐','🌙'],mar:['🐠','🐚','🫧','🐙'],futbol:['⚽','🏆','🥅','👟'],gamer:['🎮','👾','🕹️','💎'],magia:['🦄','✨','🌈','🔮'],piratas:['🏴‍☠️','🦜','💰','⚓'],arte:['🎨','🖌️','🖍️','🌈']};
@@ -383,7 +408,7 @@ const VISTAS={
       <div class="by">por ${esc(nombre||'Tu nombre')} · ${esc(nombreAula)} · Asunción School · 2026</div>
       ${L.t('pregunta')?`<div class="pq">${L.t('pregunta')}</div>`:''}
       ${L.t('tesis')?`<div class="tesis"><b>Tesis.</b> ${L.t('tesis')}</div>`:''}
-      ${A.r.length?`<h4>Argumentos</h4><div class="${A.ej?'ej':''}">${A.r.map((a,i)=>`<p><b>${['Primero','Segundo','Tercero'][i]||'Además'},</b> ${esc(a.idea)} ${esc(a.evidencia)} <span class="cita">${esc(a.cita)}</span></p>`).join('')}</div>`:''}
+      ${A.r.length?`<h4>Argumentos</h4><div class="${A.ej?'ej':''}">${A.r.map((a,i)=>`<p><b>${['Primero','Segundo','Tercero'][i]||'Además'},</b> ${esc(min(a.idea))} ${esc(a.evidencia)} <span class="cita">${esc(a.cita)}</span></p>`).join('')}</div>`:''}
       ${L.t('contra')?`<h4>Objeción y respuesta</h4><p>Se podría objetar que ${L.t('contra')} Sin embargo, ${L.t('respuesta')}</p>`:''}
       ${L.t('conclusion')?`<h4>Conclusión</h4><p>${L.t('conclusion')}</p>`:''}
       ${F.r.length?`<h4>Referencias</h4><div class="${F.ej?'ej':''}">${F.r.map(f=>`<div class="ref">${esc(f.autor)} (${esc(f.anio||'s. f.')}). <i>${esc(f.titulo)}</i>.${f.tipo?`<span class="t">${esc(f.tipo)}</span>`:''}</div>`).join('')}</div>`:''}
@@ -447,7 +472,7 @@ function pintarCampo(f){
   if(els.length===1&&!els[0].dataset.k)els[0].value=v||'';
   else{const o=jp(v);els.forEach(el=>{const x=getPath(o,el.dataset.k);el.value=x==null?'':x;});}
 }
-let antes=null,pvT=null;
+let antes=null,pvT=null,prevM=null,misionAbierta=null;
 function pintarTodo(){CAMPOS.forEach(f=>pintarCampo(f.id));progreso();pintarPreview();}
 function progreso(){
   const p=progresoDe(S);
@@ -457,7 +482,8 @@ function progreso(){
   $$('[data-warnreal]').forEach(w=>w.classList.toggle('on',REAL.test(S[w.dataset.warnreal]||'')));
   const we=$('#w-escenas');if(we){const tot=filasDe(S.escenas).reduce((a,e)=>a+(parseFloat(e.seg)||0),0);we.textContent=tot?`⏱ Tu escaleta suma ${Math.round(tot)} segundos${tot<50||tot>75?' — apunta a unos 60.':' ✓'}`:'';we.classList.toggle('on',!!tot);we.style.color=tot<50||tot>75?'':'var(--e)';}
   if(ALUMNO&&antes!==null&&p.total>antes&&Math.floor(p.total/25)>Math.floor(antes/25)){confetti();toast(p.total===100?'🏆 ¡Trabajo completo! Revísalo con la profesora.':`🎉 ¡Vas en ${p.total}%!`);}
-  antes=ALUMNO?p.total:null;
+  if(ALUMNO&&prevM)p.porM.forEach((x,i)=>{if(x===100&&prevM[i]<100){confetti();toast(`✅ ¡Misión «${M[i].t}» lista!`);}});
+  prevM=ALUMNO?p.porM:null;antes=ALUMNO?p.total:null;pintarSig();
 }
 function pintarPreview(){clearTimeout(pvT);pvT=setTimeout(()=>{const pv=$('#pv');const y=pv.scrollTop;pv.innerHTML=vista(S,ALUMNO?corto(nombreDe(ALUMNO)):'',true);pv.scrollTop=y;},180);}
 
@@ -499,12 +525,93 @@ addEventListener('pagehide',()=>{if(Object.keys(dirty).length)guardar();});
 setInterval(()=>traer(false),8000);
 
 /* ── navegación ── */
-function abrir(id){$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.m===id));$$('.mision').forEach(s=>s.classList.toggle('on',s.id==='m-'+id));
+function abrir(id){misionAbierta=id;setTimeout(pintarSig,0);$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.m===id));$$('.mision').forEach(s=>s.classList.toggle('on',s.id==='m-'+id));
   const b=$(`#nav [data-m="${id}"]`);b&&b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});if(id==='galeria')pintarGaleria();}
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)abrir(b.dataset.m);});
 abrir(location.hash==='#galeria'?'galeria':(M.find(esDeHoy)||M[0]).id);
 $('#pvOpen').onclick=()=>{$('#preview').classList.add('open');$('#pvClose').style.display='inline-flex';};
 $('#pvClose').onclick=()=>$('#preview').classList.remove('open');
+
+/* ── siguiente paso: siempre dice qué falta y lleva ahí ── */
+function siguientePaso(){
+  const desde=Math.max(0,M.findIndex(m=>m.id===misionAbierta));
+  const orden=[...M.slice(desde),...M.slice(0,desde)];
+  for(const m of orden)for(const f of m.campos)if(!f.opcional&&!campoOk(f,S))return {m,f};
+  return null;
+}
+function pintarSig(){
+  const s=$('#sig');if(!s)return;
+  if(!ALUMNO||misionAbierta==='galeria'){s.hidden=true;return;}
+  const p=siguientePaso();s.hidden=false;
+  s.innerHTML=p?`<span>👉 <b>Tu siguiente paso:</b> ${esc(p.f.q)}${p.m.id!==misionAbierta?` <small style="color:var(--mute)">(en ${p.m.em} ${esc(p.m.t)})</small>`:''}</span><button type="button" data-ir="${p.m.id}|${p.f.id}">Ir ahí →</button>`
+    :`<span>🏆 <b>¡Completaste todo!</b> Ahora llévalo a ${EXP_DESTINO} y termina tu trabajo final.</span><button type="button" data-exportar="1">📋 ${esc(EXP_LABEL)}</button>`;
+}
+function irA(mid,fid){
+  abrir(mid);const c=$(`[data-campo="${fid}"]`);if(!c)return;
+  c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('foco');void c.offsetWidth;c.classList.add('foco');
+  const el=[...c.querySelectorAll('input,textarea,select,button')].find(x=>!x.value||x.tagName==='BUTTON');
+  setTimeout(()=>el&&el.focus({preventScroll:true}),350);
+}
+document.addEventListener('click',e=>{
+  const ir=e.target.closest('[data-ir]');if(ir){const [m,f]=ir.dataset.ir.split('|');irA(m,f);return;}
+  const nx=e.target.closest('[data-next]');if(nx){abrir(nx.dataset.next);scrollTo({top:0,behavior:'smooth'});return;}
+  const ex=e.target.closest('[data-exportar]');if(ex)exportar();
+});
+
+/* ── llevar el trabajo a la herramienta real (Canva o Google Docs) ── */
+const EXPORTAR={
+  invitacion(S,v,F,n){
+    const datos=[['🎉','que'],['📅','cuando'],['📍','donde'],['✅','confirmar']].filter(([,k])=>v(k));
+    return {titulo:v('titulo')||'Mi invitación',html:`<h1>${esc(v('titulo'))}</h1>${v('cumple')?`<p><b>Te invita:</b> ${esc(v('cumple'))}</p>`:''}
+      ${['f1','f2','f3','f4'].filter(v).map(k=>`<p>${esc(v(k))}</p>`).join('')}${datos.map(([e,k])=>`<p>${e} ${esc(v(k))}</p>`).join('')}`};
+  },
+  infografia(S,v,F,n){
+    const D=F('datos'),B=F('bloques');
+    return {titulo:v('titulo')||'Mi infografía',html:`<h1>${esc(v('titulo'))}</h1><p><i>${esc(v('pregunta'))}</i></p>
+      ${D.length?`<h2>Datos</h2>${D.map(d=>`<p><b>${esc(d.cifra)}</b> ${esc(d.que)}${d.fuente?` <small>(Fuente: ${esc(d.fuente)})</small>`:''}</p>`).join('')}`:''}
+      ${B.length?`<h2>Bloques</h2>${B.map(b=>`<p>${esc(b.icono||'')} <b>${esc(b.titulo)}:</b> ${esc(b.texto)}</p>`).join('')}`:''}
+      ${v('llamado')?`<h2>Frase final</h2><p><b>${esc(v('llamado'))}</b></p>`:''}${v('publico')?`<p><small>Para: ${esc(v('publico'))} · Hecho por ${esc(n)}</small></p>`:''}`};
+  },
+  cine(S,v,F,n){
+    const E=F('escenas'),I=F('datos'),T=F('decisiones');const tot=E.reduce((a,e)=>a+(parseFloat(e.seg)||0),0);
+    return {titulo:v('titulo')||'Mi video',html:`<h1>${esc(v('titulo'))}</h1><p><b>Mensaje:</b> ${esc(v('mensaje'))}</p><p><b>Para:</b> ${esc(v('publico'))} · <b>Por:</b> ${esc(n)}</p>
+      ${E.length?`<h2>Escaleta (${Math.round(tot)} s)</h2><table><tr><th>#</th><th>Seg.</th><th>Qué se ve</th><th>Qué se dice</th></tr>${E.map((e,i)=>`<tr><td>${i+1}</td><td>${esc(e.seg)}</td><td>${esc(e.ve)}</td><td>${esc(e.dice)}</td></tr>`).join('')}</table>`:''}
+      ${I.length?`<h2>Infografía del video</h2>${I.map(d=>`<p><b>${esc(d.cifra)}</b> ${esc(d.texto)}</p>`).join('')}${v('frase')?`<p><b>${esc(v('frase'))}</b></p>`:''}`:''}
+      ${T.length?`<h2>Decisiones técnicas</h2>${T.map(d=>`<p><b>${esc(d.decision)}:</b> ${esc(d.razon)}</p>`).join('')}`:''}`};
+  },
+  ensayo(S,v,F,n){
+    const A=F('argumentos'),R=F('fuentes');const ord=['En primer lugar','En segundo lugar','Por último'];
+    return {titulo:v('titulo')||'Mi ensayo',html:`<h1>${esc(v('titulo'))}</h1><p><i>${esc(n)} · ${esc(nombreAula)} · Asunción School · 2026</i></p>
+      ${v('pregunta')||v('tesis')?`<h2>Introducción</h2><p>${esc(v('pregunta'))} ${esc(v('tesis'))}</p>`:''}
+      ${A.length?`<h2>Desarrollo</h2>${A.map((a,i)=>`<p>${ord[i]||'Además'}, ${esc(min(a.idea))} ${esc(a.evidencia)} ${esc(a.cita)}</p>`).join('')}`:''}
+      ${v('contra')?`<p>Se podría objetar que ${esc(min(v('contra')))} Sin embargo, ${esc(min(v('respuesta')))}</p>`:''}
+      ${v('conclusion')?`<h2>Conclusión</h2><p>${esc(v('conclusion'))}</p>`:''}
+      ${R.length?`<h2>Referencias</h2>${R.map(f=>`<p>${esc(f.autor)} (${esc(f.anio||'s. f.')}). <i>${esc(f.titulo)}</i>.${f.enlace?` ${esc(f.enlace)}`:''}</p>`).join('')}`:''}`};
+  },
+};
+let EXPO=null;
+function exportar(){
+  if(!ALUMNO){pideNombre();return;}
+  const v=k=>lleno(S[k],1)?S[k].trim():'';
+  const F=k=>filasDe(S[k]).filter(r=>Object.values(r).some(x=>lleno(String(x||''),1)));
+  EXPO=EXPORTAR[CFG.previa](S,v,F,nombreDe(ALUMNO));
+  const vacio=!EXPO.html.replace(/<[^>]+>/g,'').trim();
+  $('#mpv').innerHTML=`<div class="expo-bt"><button type="button" class="exp" id="copiar">📋 Copiar todo</button><button type="button" class="cerrar" id="bajar" style="margin:0">⬇️ Descargar (.doc)</button></div>
+    <p class="tip" style="margin-bottom:10px">${vacio?'Todavía no escribes nada. ¡Empieza por la misión de hoy!':`Copia y pégalo en ${EXP_DESTINO} con <b>Ctrl + V</b>. Es tu borrador: allí le das el diseño final.`}</p>
+    <div class="expo">${EXPO.html}</div>`;
+  $('#modal').classList.add('on');
+  $('#copiar').onclick=async()=>{
+    const caja=$('#mpv .expo'), txt=caja.innerText;
+    try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([EXPO.html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);}
+    catch{try{await navigator.clipboard.writeText(txt);}catch{const rg=document.createRange();rg.selectNodeContents(caja);const sel=getSelection();sel.removeAllRanges();sel.addRange(rg);document.execCommand('copy');sel.removeAllRanges();}}
+    toast(`📋 ¡Copiado! Ahora pégalo en ${EXP_DESTINO} (Ctrl + V).`);
+  };
+  $('#bajar').onclick=()=>{
+    const doc=`<html><head><meta charset="utf-8"><title>${esc(EXPO.titulo)}</title></head><body style="font-family:Georgia,serif">${EXPO.html}</body></html>`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+doc],{type:'application/msword'}));
+    a.download=`${EXPO.titulo.replace(/[^\p{L}\p{N} ]+/gu,'').trim().slice(0,40)||'mi-trabajo'}.doc`;a.click();URL.revokeObjectURL(a.href);
+  };
+}
 
 /* ── galería y modo profesora ── */
 const token=()=>{try{return sessionStorage.getItem(TK)||''}catch{return ''}};

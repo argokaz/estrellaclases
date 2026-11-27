@@ -2579,9 +2579,15 @@ function renderPanel(gradeId){
 
   // Las herramientas de la profesora viven en /profe, no aquí.
 
-  // ── 1b. 5.° — demo y tablero de la app vocacional, lo primero que ven ──
-  if(gradeId==='sec5'){
-    html += `<style>
+  // ── 1b. Taller del trabajo final, lo primero que ven (5.°: app vocacional; resto: taller por alumno) ──
+  const TALLER_FINAL = {
+    prim6:{em:'🎈',t:'¡Arma tu invitación!',p:'Cumpleaños, pijamada, paseo o fin de año: escribe, elige colores y mírala cobrar vida.'},
+    sec2a:{em:'🖼️',t:'Arma tu infografía',p:'Tus datos, tus bloques y tu diseño: mira tu infografía crecer mientras la llenas.'},
+    sec2b:{em:'🖼️',t:'Arma tu infografía',p:'Tus datos, tus bloques y tu diseño: mira tu infografía crecer mientras la llenas.'},
+    sec3:{em:'🎬',t:'Tu video y su infografía',p:'Escaleta escena por escena, infografía y pitch. Reproduce tu escaleta como si fuera el estreno.'},
+    sec4:{em:'📝',t:'Arma tu ensayo',p:'Tesis, argumentos con evidencia y referencias: tu ensayo se arma solo mientras escribes.'},
+  };
+  if(TALLER_FINAL[gradeId] || gradeId==='sec5') html += `<style>
       .app5{position:relative;overflow:hidden;margin:0 0 22px;padding:26px 24px;border-radius:26px;color:#fff;
         background:linear-gradient(120deg,#7c3aed,#ff3d7f,#f59e0b,#22d3ee,#7c3aed);background-size:300% 300%;
         animation:app5bg 9s ease infinite;box-shadow:0 22px 60px -18px rgba(255,61,127,.75)}
@@ -2599,8 +2605,22 @@ function renderPanel(gradeId){
       @keyframes app5pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 16px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
       .app5 .big{position:absolute;right:-14px;top:-30px;font-size:150px;opacity:.16;transform:rotate(14deg);pointer-events:none}
       @media (prefers-reduced-motion:reduce){.app5,.app5 .a1{animation:none}}
-    </style>
-    <section class="app5"><div class="big">🧭</div>
+    </style>`;
+  if(TALLER_FINAL[gradeId]){
+    const tf = TALLER_FINAL[gradeId];
+    html += `<section class="app5"><div class="big">${tf.em}</div>
+      <div class="k">🎓 Tu trabajo final · ${g.label || ''}</div>
+      <h2>${tf.t}</h2>
+      <p>${tf.p} Elige tu nombre y todo se guarda solo.</p>
+      <div class="bt">
+        <a class="a1" href="/taller/trabajo-final.html?aula=${gradeId}"><span>${tf.em}</span><div>Abrir mi taller<small>Misiones paso a paso · vista previa en vivo</small></div></a>
+        <a class="a2" href="/taller/trabajo-final.html?aula=${gradeId}#galeria"><span>👀</span><div>Galería del salón<small>Mira lo que están haciendo</small></div></a>
+        <a class="a2" href="/entrega-final.html?aula=${gradeId}"><span>📤</span><div>Entregar mi trabajo<small>Cuando esté listo</small></div></a>
+      </div>
+    </section>`;
+  }
+  if(gradeId==='sec5'){
+    html += `<section class="app5"><div class="big">🧭</div>
       <div class="k">🚀 Nuestro proyecto final · 5.° de Secundaria</div>
       <h2>¡Nuestra app vocacional ya tiene demo!</h2>
       <p>Pruébala y luego entra al tablero del salón para completar lo que falta: lo que escriban aparece en la app al instante.</p>

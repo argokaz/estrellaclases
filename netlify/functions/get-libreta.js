@@ -17,6 +17,15 @@ const { supabase } = require("./_supabase");
 const { requireTeacher } = require("./_teacherAuth");
 const EXCLUDED_NAMES = new Set(["estrella vizcarra"]);   // la profesora como test user
 const PENALIZACION   = 2;   // puntos que se descuentan del promedio por práctica no rendida
+// Evaluaciones canceladas desde el 27 nov 2026: no suman, no penalizan y no
+// cuentan como práctica del salón aunque alguien alcanzara a rendirlas. El
+// registro se conserva en la base. Misma lista que index.html y
+// tools/gen-sesion/cancelar-evaluaciones.js.
+const EVAL_CANCELADA = { todos: [27, 28, 29, 30], sec4: [26] };
+const evalCancelada = (sesion, grado) => {
+  const n = Number(sesion);
+  return EVAL_CANCELADA.todos.includes(n) || (EVAL_CANCELADA[grado] || []).includes(n);
+};
 
 const CORS = {
   "Access-Control-Allow-Origin":  "*",
@@ -86,8 +95,13 @@ exports.handler = async (event) => {
       }));
     const detalle    = [];
 
+    const canceladas = [];
     for (const ev of evals) {
       if (ev.alumno_id && excluidos.has(ev.alumno_id)) continue;   // pruebas de la profesora
+      if (evalCancelada(ev.sesion, ev.grado)) {
+        canceladas.push({ nombre: ev.nombre_raw || "—", grado: ev.grado || "—", sesion: ev.sesion, score: ev.score, fecha: ev.fecha });
+        continue;
+      }
       const a = ev.alumno_id ? porAlumno.get(ev.alumno_id) : null;
       if (!a) {
         // Sin alumno_id (o de un alumno borrado): no se pierde, se reporta aparte
@@ -163,7 +177,7 @@ exports.handler = async (event) => {
       }
     }
 
-    const sesiones = [...new Set(evals.map(e => e.sesion))].sort();
+    const sesiones = [...new Set(evals.filter(e => !evalCancelada(e.sesion, e.grado)).map(e => e.sesion))].sort();
     detalle.sort((a, b) => a.grado.localeCompare(b.grado) || a.sesion.localeCompare(b.sesion) || a.nombre.localeCompare(b.nombre, "es"));
 
     return {
@@ -176,6 +190,7 @@ exports.handler = async (event) => {
         aulas,
         detalle,
         sinAsignar,
+        canceladas,
         tareasSinAsignar,
         totales: {
           alumnos:      porAlumno.size,

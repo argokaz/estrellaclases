@@ -1686,6 +1686,11 @@ const READY_SESSIONS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 1
 
 // ── Añadir el número de sesión aquí cuando exista guía de repaso ──
 const REPASO_SESSIONS = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
+// Desde el 27 nov 2026 no hay más evaluaciones: las clases que quedan son para el trabajo final.
+// Misma lista en tools/gen-sesion/cancelar-evaluaciones.js y netlify/functions/get-libreta.js.
+const EVAL_CANCELADA = {todos:[27,28,29,30], sec4:[26]};
+const evalCancelada = (n, g) => EVAL_CANCELADA.todos.includes(n) || (EVAL_CANCELADA[g] || []).includes(n);
+const tallerUrl = g => g === 'sec5' ? '/taller/app-vocacional-tablero.html' : '/taller/trabajo-final.html?aula=' + g;
 
 // ── Añadir el número de sesión aquí cuando exista página de entrega de tarea ──
 const TASK_SESSIONS  = new Set([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]);
@@ -2823,7 +2828,8 @@ function buildWeekHero(todayItem, lastPast, nextItem, gradeId){
   const notasUrl  = hayMaterial(READY_SESSIONS, n, gradeId)  ? materialUrl('notas', n, gradeId)  : '';
 
   let actions = '';
-  if(repasoUrl) actions += `<a href="${repasoUrl}" target="_blank" class="hero-btn repaso">📝 Hacer la guía de repaso</a>`;
+  if(evalCancelada(n, gradeId)) actions += `<a href="${tallerUrl(gradeId)}" class="hero-btn repaso">🎓 Trabajar en mi trabajo final</a>`;
+  else if(repasoUrl) actions += `<a href="${repasoUrl}" target="_blank" class="hero-btn repaso">📝 Hacer la guía de repaso</a>`;
   if(tareaUrl)  actions += `<a href="${tareaUrl}"  target="_blank" class="hero-btn tarea">📎 Entregar tarea</a>`;
   if(slideUrl)  actions += `<a href="${slideUrl}"  target="_blank" class="hero-link">🎬 Ver presentación</a>`;
   if(unlocked && notasUrl) actions += `<a href="${notasUrl}" target="_blank" class="hero-link">📋 Notas</a>`;
@@ -2885,8 +2891,9 @@ function buildCard(sdata, cal_info, done, gradeId, isNext, unlocked=false, isPas
     ? `<a href="${slideUrl}"  target="_blank" class="slide-btn">🎬 Ver presentación</a>` : '';
   const notasBtn  = (notasUrl && unlocked)
     ? `<a href="${notasUrl}"  target="_blank" class="notes-btn">📋 Notas del profesor</a>` : '';
-  const repasoBtn = repasoUrl
-    ? `<a href="${repasoUrl}" target="_blank" class="repaso-btn">📝 Guía de repaso</a>` : '';
+  const repasoBtn = !repasoUrl ? ''
+    : evalCancelada(n, gradeId) ? `<a href="${tallerUrl(gradeId)}" class="repaso-btn">🎓 Trabajo final (sin evaluación)</a>`
+    : `<a href="${repasoUrl}" target="_blank" class="repaso-btn">📝 Guía de repaso</a>`;
   const resultsBtn = (repasoUrl && unlocked)
     ? `<button class="results-card-btn" onclick="openResults(${n}, '${gradeId}')">📊 Resultados</button>` : '';
   const tareaUrl     = (materialVisible && hayMaterial(TASK_SESSIONS, n, gradeId)) ? materialUrl('tarea', n, gradeId) : '';

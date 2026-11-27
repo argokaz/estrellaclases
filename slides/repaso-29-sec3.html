@@ -610,5 +610,25 @@ function restoreEvalProgress(items){if(!Array.isArray(items))return;const byId=O
 window.__collectEvalProgress=collectEvalProgress;window.__restoreEvalProgress=restoreEvalProgress;
 function submitEval(){if(!confirm('¿Confirmas el envío? No podrás cambiar tus respuestas después.'))return;const qs=[...document.querySelectorAll('.eval-q')];let correct=0,score=0;const respuestas=[];qs.forEach(q=>{const value=evalValue(q),ok=evalCorrect(q,value);if(ok){correct++;score+=2;}respuestas.push(q.dataset.id+':'+value);q.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);q.querySelectorAll('.eval-opt').forEach(opt=>{const x=opt.querySelector('input');if(!x)return;const correctas=(q.dataset.correct||'').split(',');if(correctas.includes(x.value))opt.classList.add('correct');else if(x.checked)opt.classList.add('wrong');});const num=q.querySelector('.eval-q-num');num.classList.add(ok?'ok':'err');q.classList.add(ok?'done-ok':'done-err');const exp=q.querySelector('.eval-explanation');if(exp)exp.hidden=false;});const fecha=new Date().toISOString(),result={name:_name,grade:_grade,score,correct,total:qs.length,date:new Date().toLocaleDateString('es-PE',{year:'numeric',month:'long',day:'numeric'})},nk=_nameKey(_name);window.__recordEvalResult('eval-'+_session+'-'+_grade+'-'+nk,result);fetch('/.netlify/functions/submit-eval',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:_name,grado:_grade,sesion:'29',score,correctas:correct,total:qs.length,fecha,respuestas,version:'diversa-v3'})}).catch(()=>{});document.getElementById('eval-submit-wrap').style.display='none';showResult(result);}
 </script>
+<!-- evaluacion-cancelada-202611 -->
+<style>.eval-aviso,#exam-cta,#eval-section{display:none!important}
+.cancelada-aviso{max-width:860px;margin:18px auto;padding:20px 22px;border-radius:20px;background:linear-gradient(135deg,#0f766e,#4338ca);color:#fff;font-family:inherit;box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}
+.cancelada-aviso b{display:block;font-size:20px;margin-bottom:6px}
+.cancelada-aviso p{margin:0 0 14px;font-size:15.5px;line-height:1.5;opacity:.95}
+.cancelada-aviso .bt{display:flex;gap:10px;flex-wrap:wrap}
+.cancelada-aviso a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border-radius:14px;background:#fff;color:#1e1b4b;font-weight:800;text-decoration:none}</style>
+<script>(function(){
+  var g="sec3", aula=new URLSearchParams(location.search).get('aula');
+  var enlaces = g==='sec5' ? [['/taller/app-vocacional-tablero.html','🛠️ Ir al tablero de la app']]
+    : g==='sec2' ? (aula==='sec2a'||aula==='sec2b' ? [['/taller/trabajo-final.html?aula='+aula,'🎓 Ir a mi taller del trabajo final']]
+        : [['/taller/trabajo-final.html?aula=sec2a','🎓 Taller · 2.° A'],['/taller/trabajo-final.html?aula=sec2b','🎓 Taller · 2.° B']])
+    : [['/taller/trabajo-final.html?aula='+g,'🎓 Ir a mi taller del trabajo final']];
+  var d=document.createElement('div'); d.className='cancelada-aviso';
+  d.innerHTML='<b>🎓 '+"Esta clase ya no tiene evaluación: todo el tiempo es para tu trabajo final."+'</b><p>La profesora canceló las evaluaciones que quedaban. El material de abajo sigue aquí por si quieres repasar.</p><div class="bt">'
+    + enlaces.map(function(e){return '<a href="'+e[0]+'">'+e[1]+'</a>';}).join('') + '</div>';
+  var ancla=document.getElementById('study-content');
+  if(ancla&&ancla.parentNode) ancla.parentNode.insertBefore(d, ancla); else document.body.insertBefore(d, document.body.firstChild);
+  window.irAEvaluacion=function(){};
+})();</script>
 </body>
 </html>

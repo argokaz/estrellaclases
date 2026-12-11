@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>VocaTest · Guíate a donde quieres ir en tu futuro</title>
+<meta name="description" content="VocaTest, la app de orientación vocacional creada por 5.° de Secundaria de Asunción School.">
+<meta name="theme-color" content="#170b2e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ff3d7f;--a2:#7c3aed;--bg:#170b2e;--card:#21123f;--card2:#2b1852;--line:rgba(255,255,255,.12);--t:#fff;--m:#c9bde6;--ok:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);-webkit-text-size-adjust:100%;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 15% 0%,rgba(255,61,127,.28),transparent 70%),radial-gradient(50% 50% at 100% 100%,rgba(124,58,237,.35),transparent 70%)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:980px){.wrap{grid-template-columns:360px 1fr;padding:34px 24px 60px;align-items:start}.side{position:sticky;top:24px}}
+
+/* lateral (laptop) */
+.side{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:24px;padding:22px}
+.cole{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--m);font-weight:700}
+.cole img{height:34px;background:#fff;border-radius:8px;padding:3px 5px}
+.cole b{display:block;color:#fff;font-size:13px;letter-spacing:.5px}
+.lanz{display:inline-flex;gap:6px;align-items:center;margin:16px 0 8px;padding:6px 12px;border-radius:99px;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.45);color:var(--ok);font-size:12px;font-weight:900;letter-spacing:.8px;text-transform:uppercase}
+.lanz i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.side h2{font-family:'Space Grotesk',sans-serif;font-size:24px;line-height:1.15;margin-bottom:8px}
+.side p{color:var(--m);font-size:14.5px;line-height:1.5}
+.side h3{margin:18px 0 8px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--warn)}
+.team{display:flex;flex-wrap:wrap;gap:6px}
+.team span{font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.dato{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:13.5px;color:var(--m);line-height:1.45}
+.dato b{color:#fff}
+@media(max-width:979px){.side{order:2}}
+
+/* app */
+.app{background:linear-gradient(180deg,var(--card),#1a0d33);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:620px;position:relative;box-shadow:0 30px 80px -30px rgba(255,61,127,.45)}
+@media(max-width:600px){.wrap{padding:0 0 30px;gap:0}.app{border-radius:0;border-left:0;border-right:0;min-height:100svh}.side{margin:18px 14px 0;border-radius:20px}}
+.bar-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.15)}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:20px}
+.brand .lg{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--a2));font-size:20px}
+.nav{display:flex;gap:6px}
+.nav button{padding:8px 12px;border-radius:12px;font-size:13px;font-weight:800;color:var(--m)}
+.nav button.on,.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+@media(max-width:420px){.nav button span.tx{display:none}.nav button{font-size:18px;padding:6px 10px}}
+.view{display:none;padding:26px 22px 30px;animation:in .35s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@media(min-width:700px){.view{padding:36px 44px 44px}}
+
+/* inicio */
+.hero{text-align:center;padding-top:12px}
+.hero .big{width:96px;height:96px;margin:0 auto 18px;border-radius:30px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 18px 50px -10px var(--a);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-3deg)}}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,7vw,58px);line-height:1;letter-spacing:-1px}
+.hero .esl{margin:10px auto 0;font-size:clamp(17px,2.4vw,21px);color:var(--m);max-width:520px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 26px}
+.chips span{font-size:13.5px;font-weight:700;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 30px;border-radius:18px;font-weight:900;font-size:18px;background:linear-gradient(90deg,var(--a),#ff7a59);color:#fff;box-shadow:0 14px 36px -10px var(--a);transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta.full{width:100%}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;font-weight:800;font-size:15px;border:1.5px solid var(--line);background:rgba(255,255,255,.04)}
+.ghost:hover{background:rgba(255,255,255,.09)}
+.priv{margin:24px auto 0;max-width:520px;display:flex;gap:10px;text-align:left;font-size:13px;color:var(--m);line-height:1.45;padding:12px 14px;border-radius:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25)}
+.meta{margin-top:12px;font-size:13px;color:var(--m)}
+
+/* test */
+.qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--m);margin-bottom:10px}
+.prog{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:26px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--warn));transition:width .35s}
+.qt{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin-bottom:8px}
+.qa{font-size:12.5px;color:var(--m);margin-bottom:20px}
+.opts{display:grid;gap:12px}
+@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:68px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1.5px solid var(--line);font-size:16.5px;font-weight:700;line-height:1.3;transition:.15s}
+.opt:hover{border-color:var(--a);background:rgba(255,61,127,.1)}
+.opt .em{font-size:28px;flex:none;width:40px;text-align:center}
+.opt.pick{background:linear-gradient(90deg,var(--a),var(--a2));border-color:transparent;transform:scale(1.02)}
+.qback{margin-top:18px;font-size:14px;font-weight:800;color:var(--m);padding:8px 4px}
+
+/* cargando */
+.load{min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.ring{width:84px;height:84px;border-radius:50%;border:7px solid rgba(255,255,255,.1);border-top-color:var(--a);animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load p{font-size:18px;font-weight:700;max-width:420px;line-height:1.4}
+
+/* resultados */
+.h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--m);font-size:15px;line-height:1.45;margin-bottom:18px}
+.areas{display:grid;gap:9px;margin:4px 0 26px}
+.ar{display:grid;grid-template-columns:150px 1fr 46px;align-items:center;gap:10px;font-size:14px;font-weight:700}
+@media(max-width:420px){.ar{grid-template-columns:112px 1fr 40px;font-size:13px}}
+.ar .tr{height:12px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.ar .tr i{display:block;height:100%;border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.ar b{text-align:right}
+.ar.top{color:#fff}.ar:not(.top){color:var(--m)}
+.sec-t{font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--warn);margin:8px 0 12px}
+.cars{display:grid;gap:12px}
+@media(min-width:760px){.cars{grid-template-columns:1fr 1fr}}
+.car{position:relative;padding:18px;border-radius:20px;color:#fff;overflow:hidden;min-height:150px;display:flex;flex-direction:column;gap:6px;transition:.25s}
+.car .ce{font-size:34px}
+.car h4{font-size:19px;font-weight:900;line-height:1.15}
+.car p{font-size:14px;line-height:1.4;opacity:.93;flex:1}
+.car .ca{font-size:11.5px;font-weight:800;opacity:.85;text-transform:uppercase;letter-spacing:.6px}
+.car .acts{display:flex;gap:8px;margin-top:8px}
+.car .acts button{flex:1;min-height:44px;border-radius:12px;font-weight:900;font-size:14px;background:rgba(0,0,0,.28)}
+.car .acts button.fav{background:rgba(255,255,255,.92);color:#1a0d33}
+.car.out{opacity:.35;filter:grayscale(.8)}
+.car.out .acts button:first-child{background:rgba(255,255,255,.2)}
+.car.in{box-shadow:0 0 0 3px #fff inset}
+.car .tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:900;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.92);color:#1a0d33;display:none}
+.car.in .tag{display:block}
+.rowbtn{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rowbtn>*{flex:1 1 200px}
+
+/* sedes */
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filt button{min-height:42px;padding:0 15px;border-radius:99px;font-weight:800;font-size:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.04)}
+.filt button.on{background:#fff;color:#1a0d33;border-color:#fff}
+.cd{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;margin-bottom:16px;background:linear-gradient(90deg,rgba(255,61,127,.22),rgba(124,58,237,.22));border:1px solid rgba(255,255,255,.18)}
+.cd .n{font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:800;line-height:1}
+.cd p{font-size:14px;line-height:1.4;color:var(--m)}
+.cd p b{color:#fff}
+.sedes{display:grid;gap:12px}
+@media(min-width:760px){.sedes{grid-template-columns:1fr 1fr}}
+.sede{padding:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.sede h4{font-size:18px;font-weight:900;line-height:1.2}
+.sede .tp{font-size:12.5px;font-weight:800;color:var(--m)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13.5px;line-height:1.35}
+.kv dt{color:var(--m);font-weight:700}
+.kv dd{font-weight:700}
+.past{color:var(--m);text-decoration:line-through}
+.soon{color:var(--ok)}
+.sede .src{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--m)}
+.sede .src a{font-weight:900;color:#fff;text-decoration:none;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.1);white-space:nowrap}
+.nota{font-size:13px;color:var(--m);line-height:1.45;margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed var(--line)}
+
+/* explorar */
+.area-blk{margin-bottom:22px}
+.area-blk h4{font-size:16px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.mini{display:grid;gap:9px}
+@media(min-width:760px){.mini{grid-template-columns:1fr 1fr 1fr}}
+.mini div{padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13.5px;line-height:1.4;color:var(--m)}
+.mini b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
+
+/* nosotros */
+.cred{display:grid;gap:10px}
+@media(min-width:760px){.cred{grid-template-columns:1fr 1fr}}
+.cred div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--m)}
+.cred b{color:#fff;display:block;font-size:15px;margin-bottom:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#fff;color:#1a0d33;font-weight:800;padding:12px 18px;border-radius:14px;transition:.3s;z-index:50}
+.toast.on{transform:translateX(-50%)}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <aside class="side">
+    <div class="cole"><img src="https://datacole2023.s3.amazonaws.com/asuncionschool.edu.pe/logos_schools/2025/Febrero/9ca3b7a6f967afb10d5e8cc.png" alt="Asunción School"><div><b>ASUNCIÓN SCHOOL</b>Computación 2026 · Proyecto de egreso</div></div>
+    <div class="lanz"><i></i> Lanzada · versión 1.0</div>
+    <h2>Una app hecha por 5.° de Secundaria</h2>
+    <p>Para quien todavía no sabe qué estudiar: haces el test, ves las carreras que van contigo, descartas las que no y encuentras dónde estudiar, cuándo es la admisión y cuánto cuesta.</p>
+    <h3>⭐ El equipo</h3>
+    <div class="team">
+      <span>Aarón Lenche</span><span>Carlos Lerma</span><span>Daniel Vicencio</span><span>Elias Chafloque</span><span>Enid Vasquez</span><span>Fabrizio Serna</span><span>Gabriel Mostajo</span><span>Madison Ccoicca</span><span>María Fernanda Aldonate</span><span>Pedro Huamanciza</span><span>Victor Arquinego</span>
+    </div>
+    <h3>🧪 Probada antes de lanzar</h3>
+    <div class="dato">📊<span><b>7 compañeros la probaron y 6 la terminaron.</b> Nos pidieron mejores preguntas y opciones: esta versión las reescribe, completas y sin errores.</span></div>
+    <div class="dato">🔒<span><b>No pedimos tu nombre ni tu dirección.</b> Tus respuestas se quedan en tu equipo.</span></div>
+    <div class="dato">🔗<span><b>Cada universidad lleva su fuente oficial.</b> Nada de datos sin comprobar.</span></div>
+    <p style="margin-top:16px;font-size:12.5px">Prof. Estrella Vizcarra · Computación 2026</p>
+  </aside>
+
+  <main class="app" id="app">
+    <div class="bar-top">
+      <div class="brand"><div class="lg">🎓</div>VocaTest</div>
+      <nav class="nav" aria-label="Secciones">
+        <button data-go="home" class="on" title="Inicio">🏠<span class="tx"> Inicio</span></button>
+        <button data-go="explorar" title="Carreras">🧭<span class="tx"> Carreras</span></button>
+        <button data-go="sedes" title="Dónde estudiar">📍<span class="tx"> Dónde</span></button>
+        <button data-go="nos" title="Nosotros">⭐<span class="tx"> Nosotros</span></button>
+      </nav>
+    </div>
+
+    <section class="view on" id="v-home">
+      <div class="hero">
+        <div class="big">🎓</div>
+        <h1>VocaTest</h1>
+        <p class="esl">Guíate a donde quieres ir en tu futuro</p>
+        <div class="chips"><span>🎯 ¿Qué estudiar?</span><span>📍 ¿Dónde?</span><span>💰 ¿Cuánto cuesta?</span><span>📅 ¿Cuándo es la admisión?</span></div>
+        <button class="cta" data-go="test">Empezar mi test ✨</button>
+        <p class="meta">9 preguntas · unos 2 minutos · sin registrarte</p>
+        <div id="ultimo"></div>
+        <div class="priv">🔒<span><b style="color:#fff">Tu privacidad primero.</b> VocaTest no te pide nombre, dirección ni datos personales, y no envía tus respuestas a ningún lado: todo queda en este equipo.</span></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-test">
+      <div class="qtop"><span id="qn">Pregunta 1 de 9</span><span id="qpct">0%</span></div>
+      <div class="prog"><i id="qbar"></i></div>
+      <div class="qt" id="qt"></div>
+      <div class="qa" id="qa"></div>
+      <div class="opts" id="qo"></div>
+      <button class="qback" id="qback">← Pregunta anterior</button>
+    </section>
+
+    <section class="view" id="v-load">
+      <div class="load"><div class="ring"></div><p id="lt">Analizando tus respuestas para darte las opciones que más se complementan con tus gustos…</p></div>
+    </section>
+
+    <section class="view" id="v-res">
+      <div class="h2" id="rt">Tus resultados 🔥</div>
+      <p class="sub" id="rs"></p>
+      <div class="areas" id="areas"></div>
+      <div class="sec-t">Carreras que van contigo · descarta 👎 o quédate 💚</div>
+      <div class="cars" id="cars"></div>
+      <div class="rowbtn">
+        <button class="cta" data-go="sedes">📍 Ver dónde estudiar</button>
+        <button class="ghost" id="share">📤 Compartir mi resultado</button>
+        <button class="ghost" data-go="test">🔁 Repetir el test</button>
+      </div>
+    </section>
+
+    <section class="view" id="v-sedes">
+      <div class="h2">¿Dónde estudiar? 📍</div>
+      <p class="sub">Universidades e institutos que investigó el salón. Hay opciones para todos los presupuestos: elige lo que buscas.</p>
+      <div class="filt" id="filt">
+        <button data-f="todas" class="on">Todas</button>
+        <button data-f="pública">🏛️ Públicas</button>
+        <button data-f="privada">🏫 Privadas</button>
+        <button data-f="instituto">🛠️ Institutos</button>
+      </div>
+      <div id="cd"></div>
+      <div class="sedes" id="sedes"></div>
+      <p class="nota">ℹ️ Fechas y costos según las webs oficiales cuando el salón los revisó. Antes de pagar o inscribirte, confirma en el enlace oficial que la sede tenga tu carrera y que las fechas sigan vigentes.</p>
+    </section>
+
+    <section class="view" id="v-explorar">
+      <div class="h2">Todas las carreras 🧭</div>
+      <p class="sub">18 carreras en 6 áreas, elegidas y descritas por el salón.</p>
+      <div id="explorar"></div>
+    </section>
+
+    <section class="view" id="v-nos">
+      <div class="h2">Hecha por 5.° de Secundaria ⭐</div>
+      <p class="sub">Cada parte de VocaTest la escribió alguien del salón en el tablero del proyecto.</p>
+      <div class="cred">
+        <div><b>🎨 Marca</b>Nombre «VocaTest»: Victor A. · Eslogan: Enid V. · Color y logo 🎓: Madison C.</div>
+        <div><b>❓ Preguntas del test</b>Madison C., Enid V., Gabriel M., María A., Victor A. y Pedro H.</div>
+        <div><b>🧭 Carreras</b>Las 18 carreras de las 6 áreas: Elias C.</div>
+        <div><b>📍 Universidades e institutos</b>Madison C., María A., Elias C. y Pedro H.</div>
+        <div><b>🛡️ Ética y privacidad</b>Victor A.: no pedir datos personales, no hacer sentir menos a nadie por su economía, no dar datos sin fuente.</div>
+        <div><b>📊 Prueba con usuarios</b>Aarón L.: 7 compañeros la probaron, 6 la terminaron. Mejora pedida: preguntas y opciones. ✅ Aplicada en esta versión.</div>
+      </div>
+      <div class="rowbtn"><button class="cta" data-go="test">Hacer el test ✨</button><a class="ghost" href="/">← Volver a la clase</a></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const AREAS={
+  tec:{n:'Tecnología',e:'💻',c:['#7c3aed','#22d3ee']},
+  sal:{n:'Salud',e:'🩺',c:['#ef4444','#f97316']},
+  art:{n:'Arte y diseño',e:'🎨',c:['#f59e0b','#ec4899']},
+  neg:{n:'Negocios',e:'📈',c:['#10b981','#0ea5e9']},
+  soc:{n:'Personas y sociedad',e:'🤝',c:['#8b5cf6','#ec4899']},
+  cie:{n:'Ciencia',e:'🔬',c:['#16a34a','#14b8a6']}
+};
+
+/* Preguntas propuestas por el salón en el banco del test, corregidas según la prueba con usuarios
+   (opciones completas, sin cortes ni faltas, sin «A) B)»). Se excluyó la propuesta en broma. */
+const Q=[
+  {t:'¿Cuáles son tus pasatiempos?',by:'Enid V.',o:[['🎨','Hacer cualquier tipo de arte','art'],['📚','Leer libros o ver documentales','cie'],['🎮','Programar o crear mods para un videojuego','tec'],['🧑‍🏫','Enseñar o hacer tutoriales de un tema que te gusta','soc']]},
+  {t:'Un día libre, ¿qué deseas hacer?',by:'Gabriel M.',o:[['🕹️','Investigar o leer sobre videojuegos','tec'],['✏️','Dibujar o aprender a dibujar','art'],['💝','Donar o visitar lugares benéficos','soc'],['💸','Vender o aprender sobre ventas','neg']]},
+  {t:'Si tuvieras que organizar un evento grande en el colegio, ¿qué rol elegirías?',by:'Pedro H.',o:[['🎛️','Configurar pantallas, sonido y luces, y crear la web del evento','tec'],['🖌️','Diseñar los afiches, decorar el escenario y crear los videos','art'],['🎤','Dar la bienvenida, animar el evento y resolver lo que surja','soc'],['🧾','Calcular el presupuesto, conseguir auspiciadores y administrar','neg']]},
+  {t:'Cuando tienes un problema difícil, ¿cómo sueles enfrentarlo?',by:'Madison C.',o:[['🫶','Pienso cómo solucionarlo sin perjudicar a los demás','sal'],['♟️','Busco estrategias hasta encontrar la más conveniente','neg'],['💡','Analizo el problema y busco una solución innovadora','tec'],['🔎','Investigo sus causas para entenderlo desde el fondo','cie']]},
+  {t:'¿Qué tipo de responsabilidad estarías dispuesto a asumir?',by:'Madison C.',o:[['🏥','Tomar decisiones importantes sobre la atención de pacientes','sal'],['👥','Administrar recursos y dirigir un equipo de trabajo','neg'],['⚙️','Desarrollar sistemas que otras personas utilizarán','tec'],['🧪','Hacer investigaciones cuyos resultados podrían cambiar el mundo','cie']]},
+  {t:'¿Qué es lo que más valoras en tu vida?',by:'Victor A.',o:[['👨‍👩‍👧','El bienestar de mi familia y mis seres queridos','sal'],['🤝','Mi buena relación con mi entorno','soc'],['💰','No tener preocupaciones económicas','neg'],['🗣️','Mi libertad de expresión','art']]},
+  {t:'¿Qué te gustaría aportar al mundo?',by:'María A.',o:[['❤️','Mejorar la salud y salvar vidas','sal'],['🎭','Expresarme mediante el arte','art'],['🏢','Crear oportunidades y empresas','neg'],['🌍','Ayudar a las personas y mejorar la sociedad','soc']]},
+  {t:'¿Qué tipo de problema te gustaría resolver durante tu vida?',by:'Madison C.',o:[['🦠','Enfermedades que afectan a millones de personas','sal'],['📉','Problemas económicos y falta de oportunidades','neg'],['🤖','Dificultades que se pueden solucionar con tecnología','tec'],['🌋','Fenómenos naturales o científicos aún desconocidos','cie']]},
+  {t:'¿Qué legado te gustaría dejar a las futuras generaciones?',by:'Madison C.',o:[['💊','Nuevos avances para cuidar la salud','sal'],['🚀','Empresas y oportunidades para otras personas','neg'],['🛠️','Inventos y herramientas que mejoren el futuro','tec'],['🌌','Descubrimientos que amplíen el conocimiento humano','cie']]}
+];
+
+/* Carreras del tablero (Elias C.), con descripciones completas */
+const CAR={
+  tec:[['💻','Ingeniería de Sistemas','Desarrolla programas, aplicaciones y soluciones tecnológicas.'],['🤖','Inteligencia Artificial','Crea sistemas capaces de aprender, reconocer patrones y realizar tareas.'],['🦾','Ingeniería Mecatrónica','Diseña y construye robots y máquinas automatizadas.']],
+  sal:[['🥗','Nutrición','Estudia la alimentación y orienta sobre hábitos alimenticios saludables.'],['🧠','Psicología','Estudia el comportamiento, las emociones y los procesos mentales.'],['💊','Farmacia y Bioquímica','Estudia los medicamentos, sus componentes y sus efectos.']],
+  art:[['🛋️','Diseño de Interiores','Organiza y transforma espacios como habitaciones, oficinas y tiendas.'],['🖼️','Artes Plásticas y Visuales','Crea obras mediante pintura, escultura, dibujo y otras técnicas artísticas.'],['🎬','Dirección Audiovisual','Planifica y dirige películas, cortometrajes, videoclips y producciones audiovisuales.']],
+  neg:[['📊','Economía','Estudia cómo gestionar recursos, analizar mercados y tomar decisiones financieras.'],['🧮','Contabilidad','Registra, analiza y controla los ingresos, gastos y finanzas de una empresa.'],['🚚','Administración y Logística','Organiza el transporte, almacenamiento y distribución de productos.']],
+  soc:[['👥','Sociología','Analiza las estructuras, los grupos y las dinámicas de la sociedad.'],['⚖️','Derecho','Regula la convivencia social y resuelve conflictos mediante normas.'],['🗿','Antropología','Estudia las costumbres y la diversidad humana.']],
+  cie:[['🔭','Astronomía','Investiga los planetas, las estrellas, las galaxias y el universo.'],['🪨','Geología','Estudia la Tierra, las rocas, los minerales y los fenómenos naturales.'],['🐋','Biología Marina','Estudia los organismos y ecosistemas que habitan en mares y océanos.']]
+};
+
+/* Sedes del tablero, con fuentes oficiales corregidas */
+const SEDES=[
+  {n:'UNTELS · Universidad Nacional Tecnológica de Lima Sur',k:'pública',tp:'Universidad pública · Villa El Salvador',pens:'Sin pensión',adm:'2026-12-13',cAdm:'S/ 300 (colegio estatal) · S/ 400 (particular)',sim:'2026-08-02',cSim:'S/ 25 virtual · S/ 80 presencial',url:'https://www.untels.edu.pe/',by:'Madison C.'},
+  {n:'UNMSM · Universidad Nacional Mayor de San Marcos',k:'pública',tp:'Universidad pública · Cercado de Lima',pens:'Sin pensión',adm:'2026-11-25',cAdm:'S/ 400 (colegio estatal) · S/ 800 (particular)',sim:'2026-10-20',cSim:'S/ 100',url:'https://www.unmsm.edu.pe/',by:'Madison C.'},
+  {n:'Universidad Peruana Cayetano Heredia (UPCH)',k:'privada',tp:'Universidad privada · San Martín de Porres',pens:'De S/ 5,198 a S/ 6,770',adm:'2027-01-14',cAdm:'S/ 500',sim:'',cSim:'No publicado',url:'https://cayetano.edu.pe/',by:'María A.'},
+  {n:'UTEC · Universidad de Ingeniería y Tecnología',k:'privada',tp:'Universidad privada · Barranco',pens:'S/ 598 – S/ 1,138 (según escala)',adm:'',cAdm:'',sim:'',cSim:'',url:'https://www.utec.edu.pe/',by:'Elias C.'},
+  {n:'Universidad Científica del Sur',k:'privada',tp:'Universidad privada · Villa El Salvador y Surquillo',pens:'Según la carrera',adm:'',cAdm:'',sim:'',cSim:'',url:'https://www.cientifica.edu.pe/',by:'Elias C.'},
+  {n:'SENATI',k:'instituto',tp:'Instituto técnico · sedes en todo el país',pens:'Según la carrera y la sede',adm:'',cAdm:'',sim:'',cSim:'',url:'https://www.senati.edu.pe/',by:'Pedro H.'}
+];
+
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');return m?`${+m[3]} de ${MESES[m[2]-1]} de ${m[1]}`:''};
+const hoy=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const dias=iso=>Math.round((new Date(iso+'T00:00:00')-hoy())/864e5);
+
+/* ---------- navegación ---------- */
+let cur='home';
+function go(v){
+  if(v==='test')startTest();
+  if(v==='res'&&!RES)v='home';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v||(v==='res'&&b.dataset.go==='home')));
+  cur=v;
+  if(v==='sedes')renderSedes();
+  const app=$('#app'); if(app.getBoundingClientRect().top<0)app.scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);}});
+
+/* ---------- test ---------- */
+let qi=0,ans=[],RES=null;
+function startTest(){qi=0;ans=[];showQ();}
+function showQ(){
+  const q=Q[qi];
+  $('#qn').textContent=`Pregunta ${qi+1} de ${Q.length}`;
+  const p=Math.round(qi/Q.length*100);$('#qpct').textContent=p+'%';$('#qbar').style.width=p+'%';
+  $('#qt').textContent=q.t;
+  $('#qa').textContent='Pregunta propuesta por '+q.by;
+  $('#qo').innerHTML=q.o.map((o,i)=>`<button class="opt${ans[qi]===i?' pick':''}" data-i="${i}"><span class="em">${o[0]}</span>${esc(o[1])}</button>`).join('');
+  $('#qback').style.visibility=qi?'visible':'hidden';
+}
+$('#qo').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||$('#qo').dataset.lock)return;
+  $('#qo').dataset.lock=1;b.classList.add('pick');ans[qi]=+b.dataset.i;
+  burst(e.clientX,e.clientY,12);
+  setTimeout(()=>{delete $('#qo').dataset.lock;qi++;if(qi<Q.length)showQ();else calc();},380);
+});
+$('#qback').addEventListener('click',()=>{if(qi>0){qi--;showQ();}});
+
+function calc(){
+  $('#qbar').style.width='100%';
+  go('load');
+  // Puntaje justo: cada área se mide sobre las veces que apareció como opción
+  const pick={},seen={};
+  Q.forEach((q,i)=>{q.o.forEach(o=>seen[o[2]]=(seen[o[2]]||0)+1);const a=q.o[ans[i]][2];pick[a]=(pick[a]||0)+1;});
+  const pct={};Object.keys(AREAS).forEach(a=>pct[a]=Math.round((pick[a]||0)/(seen[a]||1)*100));
+  const orden=Object.keys(AREAS).sort((a,b)=>pct[b]-pct[a]||(pick[b]||0)-(pick[a]||0));
+  RES={pct,orden,top:orden.slice(0,2)};
+  try{localStorage.setItem('vocatest-ultimo',JSON.stringify({top:RES.top,t:Date.now()}));}catch(e){}
+  const msgs=['Analizando tus respuestas para darte las opciones que más se complementan con tus gustos…','Cruzando tus intereses con 18 carreras…','¡Listo! 🎉'];
+  msgs.forEach((m,i)=>setTimeout(()=>$('#lt').textContent=m,i*900));
+  setTimeout(()=>{renderRes();go('res');confetti();},2700);
+}
+function renderRes(){
+  const [a,b]=RES.top;
+  $('#rt').textContent=`Lo tuyo es ${AREAS[a].n} ${AREAS[a].e}`;
+  $('#rs').textContent=`Tus respuestas apuntan sobre todo a ${AREAS[a].n.toLowerCase()} y luego a ${AREAS[b].n.toLowerCase()}. No es una sentencia: es un punto de partida para explorar.`;
+  $('#areas').innerHTML=RES.orden.map((k,i)=>`<div class="ar${i<2?' top':''}"><span>${AREAS[k].e} ${AREAS[k].n}</span><div class="tr"><i style="background:linear-gradient(90deg,${AREAS[k].c[0]},${AREAS[k].c[1]})" data-w="${RES.pct[k]}"></i></div><b>${RES.pct[k]}%</b></div>`).join('');
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('#areas i').forEach(i=>i.style.width=i.dataset.w+'%'),60));
+  $('#cars').innerHTML=RES.top.flatMap(k=>CAR[k].map(c=>carCard(k,c))).join('');
+}
+function carCard(k,c){
+  const A=AREAS[k];
+  return `<div class="car" style="background:linear-gradient(135deg,${A.c[0]},${A.c[1]})"><span class="tag">💚 Me interesa</span><div class="ce">${c[0]}</div><div class="ca">${A.n}</div><h4>${esc(c[1])}</h4><p>${esc(c[2])}</p><div class="acts"><button data-v="no">👎 Descartar</button><button class="fav" data-v="si">💚 Me interesa</button></div></div>`;
+}
+$('#cars').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-v]');if(!b)return;const c=b.closest('.car');
+  const si=b.dataset.v==='si';
+  c.classList.toggle('in',si&&!c.classList.contains('in'));c.classList.toggle('out',!si&&!c.classList.contains('out'));
+  if(si)c.classList.remove('out');else c.classList.remove('in');
+  if(si&&c.classList.contains('in'))burst(e.clientX,e.clientY,16);
+});
+$('#share').addEventListener('click',async()=>{
+  if(!RES)return;
+  const favs=[...document.querySelectorAll('.car.in h4')].map(h=>h.textContent);
+  const txt=`Hice el VocaTest 🎓 y lo mío es ${AREAS[RES.top[0]].n} y ${AREAS[RES.top[1]].n}.`+(favs.length?` Me interesan: ${favs.join(', ')}.`:'')+` Hazlo tú también:`;
+  const url=location.origin+'/vocatest';
+  try{if(navigator.share){await navigator.share({title:'VocaTest',text:txt,url});return;}}catch(e){return;}
+  try{await navigator.clipboard.writeText(txt+' '+url);toast('📋 Copiado. Pégalo donde quieras');}catch(e){toast(txt);}
+});
+
+/* ---------- sedes ---------- */
+let filtro='todas';
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;document.querySelectorAll('#filt button').forEach(x=>x.classList.toggle('on',x===b));renderSedes();});
+function fechaHTML(iso,costo){
+  if(!iso)return '<span style="color:var(--m)">Consulta en su web oficial</span>';
+  const d=dias(iso);
+  const cls=d<0?'past':d<=30?'soon':'';
+  const extra=d<0?' · ya pasó, mira el próximo proceso':d===0?' · ¡es hoy!':` · faltan ${d} día${d===1?'':'s'}`;
+  return `<span class="${cls}">${fecha(iso)}</span><span style="color:var(--m);font-weight:600">${extra}</span>`;
+}
+function renderSedes(){
+  const list=SEDES.filter(s=>filtro==='todas'||s.k===filtro);
+  const prox=SEDES.filter(s=>s.adm&&dias(s.adm)>=0).sort((a,b)=>dias(a.adm)-dias(b.adm))[0];
+  $('#cd').innerHTML=prox?`<div class="cd"><div class="n">${dias(prox.adm)}</div><p><b>día${dias(prox.adm)===1?'':'s'} para la próxima admisión</b><br>${esc(prox.n.split(' · ')[0])} · ${fecha(prox.adm)}</p></div>`:'';
+  $('#sedes').innerHTML=list.map(s=>`<article class="sede">
+    <div><div class="tp">${esc(s.tp)}</div><h4>${esc(s.n)}</h4></div>
+    <dl class="kv">
+      <dt>💰 Pensión</dt><dd>${esc(s.pens)}</dd>
+      <dt>📅 Admisión</dt><dd>${fechaHTML(s.adm)}</dd>
+      ${s.cAdm?`<dt>🎟️ Inscripción</dt><dd>${esc(s.cAdm)}</dd>`:''}
+      ${s.sim||s.cSim?`<dt>📝 Simulacro</dt><dd>${s.sim?fechaHTML(s.sim):''}${s.cSim?`<div style="color:var(--m);font-weight:600">${esc(s.cSim)}</div>`:''}</dd>`:''}
+    </dl>
+    <div class="src"><span>Investigó: ${esc(s.by)}</span><a href="${s.url}" target="_blank" rel="noopener">Web oficial ↗</a></div>
+  </article>`).join('')||'<p class="sub">No hay sedes de este tipo todavía.</p>';
+}
+
+/* ---------- explorar ---------- */
+$('#explorar').innerHTML=Object.keys(AREAS).map(k=>`<div class="area-blk"><h4>${AREAS[k].e} ${AREAS[k].n}</h4><div class="mini">${CAR[k].map(c=>`<div><b>${c[0]} ${esc(c[1])}</b>${esc(c[2])}</div>`).join('')}</div></div>`).join('');
+
+/* ---------- último resultado (solo en este equipo) ---------- */
+try{const u=JSON.parse(localStorage.getItem('vocatest-ultimo')||'null');if(u&&u.top&&AREAS[u.top[0]])$('#ultimo').innerHTML=`<p class="meta">La última vez en este equipo salió <b style="color:#fff">${AREAS[u.top[0]].e} ${AREAS[u.top[0]].n}</b>.</p>`;}catch(e){}
+
+/* ---------- efectos ---------- */
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600);}
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;}
+addEventListener('resize',size);size();
+const COLS=['#ff3d7f','#7c3aed','#fbbf24','#22d3ee','#34d399','#fff'];
+function burst(x,y,n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=devicePixelRatio;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=2+Math.random()*5;parts.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:Math.sin(a)*v*d-2*d,l:60,c:COLS[i%COLS.length],s:(3+Math.random()*4)*d});}if(!raf)loop();}
+function confetti(){for(let i=0;i<6;i++)setTimeout(()=>burst(innerWidth*(0.15+Math.random()*0.7),innerHeight*0.3,30),i*120);}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.25*devicePixelRatio;cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s);});raf=parts.length?requestAnimationFrame(loop):0;}
+</script>
+</body>
+</html>

@@ -17,7 +17,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-grad
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:980px){.wrap{grid-template-columns:360px 1fr;padding:34px 24px 60px;align-items:start}.side{position:sticky;top:24px}}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,400px) auto;justify-content:center;gap:64px;padding:28px 24px;align-items:center;min-height:100vh}.side{order:1}.app{order:2}}
 
 /* lateral (laptop) */
 .side{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:24px;padding:22px}
@@ -39,6 +39,22 @@ a{color:inherit}
 /* app */
 .app{background:linear-gradient(180deg,var(--card),#1a0d33);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:620px;position:relative;box-shadow:0 30px 80px -30px rgba(255,61,127,.45)}
 @media(max-width:600px){.wrap{padding:0 0 30px;gap:0}.app{border-radius:0;border-left:0;border-right:0;min-height:100svh}.side{margin:18px 14px 0;border-radius:20px}}
+/* Fuera del teléfono: la app vive dentro de un celular */
+.sbar,.island{display:none}
+@media(min-width:601px){
+  .app{justify-self:center;width:390px;height:min(844px,calc(100vh - 56px));min-height:620px;border-radius:56px;border:12px solid #07040f;
+    box-shadow:0 0 0 2px #3d3460,0 0 0 5px #120a24,0 40px 90px -20px rgba(255,61,127,.55),inset 0 0 0 1px rgba(255,255,255,.06);
+    display:flex;flex-direction:column;overflow:hidden;position:relative}
+  .app::after{content:'';position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:120px;height:5px;border-radius:99px;background:rgba(255,255,255,.55);z-index:5}
+  .island{display:block;position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:33px;border-radius:99px;background:#000;z-index:6}
+  .sbar{display:flex;justify-content:space-between;align-items:center;height:50px;padding:6px 30px 0;font-size:15px;font-weight:800;flex:none}
+  .bar-top{padding:10px 16px}
+  .nav button span.tx{display:none}.nav button{font-size:18px;padding:6px 9px}
+  .scr{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:18px}
+  .scr::-webkit-scrollbar{display:none}
+  .load{min-height:540px}
+}
+@media(min-width:601px) and (max-width:979px){.wrap{justify-items:center;padding-top:28px}.side{max-width:560px;order:2}}
 .bar-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.15)}
 .brand{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:20px}
 .brand .lg{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--a2));font-size:20px}
@@ -49,7 +65,6 @@ a{color:inherit}
 .view{display:none;padding:26px 22px 30px;animation:in .35s ease}
 .view.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
-@media(min-width:700px){.view{padding:36px 44px 44px}}
 
 /* inicio */
 .hero{text-align:center;padding-top:12px}
@@ -66,8 +81,17 @@ a{color:inherit}
 .ghost:hover{background:rgba(255,255,255,.09)}
 .priv{margin:24px auto 0;max-width:520px;display:flex;gap:10px;text-align:left;font-size:13px;color:var(--m);line-height:1.45;padding:12px 14px;border-radius:14px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25)}
 .meta{margin-top:12px;font-size:13px;color:var(--m)}
-.saludo{display:inline-block;margin:18px auto 0;padding:10px 16px;border-radius:14px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);font-size:14.5px;font-weight:800;line-height:1.4}
-.saludo span{font-weight:600;color:var(--m);white-space:nowrap}
+.huevo{display:block;margin:14px auto 0;font-size:12px;opacity:.35;padding:6px}
+.huevo:hover{opacity:.8}
+.saludo{display:none;margin-top:4px;text-align:center;font-size:11.5px;color:var(--m)}
+.saludo.on{display:block;animation:in .4s ease}
+.esfuerzo{margin:14px auto 0;font-size:14px;font-weight:700;color:#fff;line-height:1.45;max-width:340px}
+.carta{margin:18px auto 0;text-align:left;padding:18px 18px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(255,61,127,.18),rgba(124,58,237,.2));border:1px solid rgba(255,255,255,.18);position:relative}
+.carta .k{font-size:11.5px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#ffb3cf;margin-bottom:8px}
+.carta p{font-size:14.5px;line-height:1.55;color:#f1ebff}
+.carta p+p{margin-top:8px}
+.carta .fir{margin-top:12px;font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:16px;color:#fff}
+.exito{margin-top:18px;text-align:center;font-size:15px;font-weight:800;padding:12px 14px;border-radius:14px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35)}
 
 /* test */
 .qtop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--m);margin-bottom:10px}
@@ -76,7 +100,6 @@ a{color:inherit}
 .qt{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin-bottom:8px}
 .qa{font-size:12.5px;color:var(--m);margin-bottom:20px}
 .opts{display:grid;gap:12px}
-@media(min-width:760px){.opts{grid-template-columns:1fr 1fr}}
 .opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:68px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.06);border:1.5px solid var(--line);font-size:16.5px;font-weight:700;line-height:1.3;transition:.15s}
 .opt:hover{border-color:var(--a);background:rgba(255,61,127,.1)}
 .opt .em{font-size:28px;flex:none;width:40px;text-align:center}
@@ -101,7 +124,6 @@ a{color:inherit}
 .ar.top{color:#fff}.ar:not(.top){color:var(--m)}
 .sec-t{font-size:12px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:var(--warn);margin:8px 0 12px}
 .cars{display:grid;gap:12px}
-@media(min-width:760px){.cars{grid-template-columns:1fr 1fr}}
 .car{position:relative;padding:18px;border-radius:20px;color:#fff;overflow:hidden;min-height:150px;display:flex;flex-direction:column;gap:6px;transition:.25s}
 .car .ce{font-size:34px}
 .car h4{font-size:19px;font-weight:900;line-height:1.15}
@@ -127,7 +149,6 @@ a{color:inherit}
 .cd p{font-size:14px;line-height:1.4;color:var(--m)}
 .cd p b{color:#fff}
 .sedes{display:grid;gap:12px}
-@media(min-width:760px){.sedes{grid-template-columns:1fr 1fr}}
 .sede{padding:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .sede h4{font-size:18px;font-weight:900;line-height:1.2}
 .sede .tp{font-size:12.5px;font-weight:800;color:var(--m)}
@@ -144,13 +165,11 @@ a{color:inherit}
 .area-blk{margin-bottom:22px}
 .area-blk h4{font-size:16px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px}
 .mini{display:grid;gap:9px}
-@media(min-width:760px){.mini{grid-template-columns:1fr 1fr 1fr}}
 .mini div{padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13.5px;line-height:1.4;color:var(--m)}
 .mini b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
 
 /* nosotros */
 .cred{display:grid;gap:10px}
-@media(min-width:760px){.cred{grid-template-columns:1fr 1fr}}
 .cred div{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--m)}
 .cred b{color:#fff;display:block;font-size:15px;margin-bottom:2px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#fff;color:#1a0d33;font-weight:800;padding:12px 18px;border-radius:14px;transition:.3s;z-index:50}
@@ -165,7 +184,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 
   <aside class="side">
     <div class="cole"><img src="https://datacole2023.s3.amazonaws.com/asuncionschool.edu.pe/logos_schools/2025/Febrero/9ca3b7a6f967afb10d5e8cc.png" alt="Asunción School"><div><b>ASUNCIÓN SCHOOL</b>Computación 2026 · Proyecto de egreso</div></div>
-    <div class="lanz"><i></i> Lanzada · versión 1.0</div>
+    <div class="lanz"><i></i> Lanzada · versión 1.1</div>
     <h2>Una app hecha por 5.° de Secundaria</h2>
     <p>Para quien todavía no sabe qué estudiar: haces el test, ves las carreras que van contigo, descartas las que no y encuentras dónde estudiar, cuándo es la admisión y cuánto cuesta.</p>
     <h3>⭐ El equipo</h3>
@@ -180,6 +199,8 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
   </aside>
 
   <main class="app" id="app">
+    <div class="island" aria-hidden="true"></div>
+    <div class="sbar" aria-hidden="true"><span id="clock">9:41</span><span>📶 🔋</span></div>
     <div class="bar-top">
       <div class="brand"><div class="lg">🎓</div>VocaTest</div>
       <nav class="nav" aria-label="Secciones">
@@ -189,6 +210,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
         <button data-go="nos" title="Nosotros">⭐<span class="tx"> Nosotros</span></button>
       </nav>
     </div>
+    <div class="scr" id="scr">
 
     <section class="view on" id="v-home">
       <div class="hero">
@@ -199,7 +221,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
         <button class="cta" data-go="test">Empezar mi test ✨</button>
         <p class="meta">9 preguntas · unos 2 minutos · sin registrarte</p>
         <div id="ultimo"></div>
-        <p class="saludo">🎉 ¡Felicitaciones, chicos, por su primera app! <span>— Saludos, Arturo Goga</span></p>
+        <p class="esfuerzo">💪 App desarrollada con mucho esfuerzo por 5.° de Secundaria.</p>
         <div class="priv">🔒<span><b style="color:#fff">Tu privacidad primero.</b> VocaTest no te pide nombre, dirección ni datos personales, y no envía tus respuestas a ningún lado: todo queda en este equipo.</span></div>
       </div>
     </section>
@@ -228,6 +250,16 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
         <button class="ghost" id="share">📤 Compartir mi resultado</button>
         <button class="ghost" data-go="test">🔁 Repetir el test</button>
       </div>
+      <p class="exito">🍀 ¡Éxitos en la carrera que elijan! — 5.° de Secundaria</p>
+      <div class="carta">
+          <div class="k">💌 Un mensaje de Miss Estrella</div>
+          <p>Queridos chicos de 5.°: verlos crear esta app ha sido uno de los regalos más bonitos de este año. Empezaron con una idea y la convirtieron en algo que ayudará a otros jóvenes a encontrar su camino.</p>
+          <p>Eso dice mucho de quiénes son. Confíen en ustedes, sigan aprendiendo y nunca dejen de crear. Estoy muy orgullosa de cada uno.</p>
+          <p>¡Les deseo lo mejor en esta nueva etapa!</p>
+          <div class="fir">Con cariño, Miss Estrella 💖</div>
+        </div>
+      <button class="huevo" id="huevo" aria-label="Sorpresa">🥚</button>
+      <p class="saludo" id="saludo">🎉 ¡Felicitaciones, chicos, por su primera app! — Arturo Goga</p>
     </section>
 
     <section class="view" id="v-sedes">
@@ -246,7 +278,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
 
     <section class="view" id="v-explorar">
       <div class="h2">Todas las carreras 🧭</div>
-      <p class="sub">18 carreras en 6 áreas, elegidas y descritas por el salón.</p>
+      <p class="sub"><span id="ncar">42</span> carreras en 6 áreas. Las marcadas con ✍️ las eligió y describió el salón.</p>
       <div id="explorar"></div>
     </section>
 
@@ -256,13 +288,14 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:40}
       <div class="cred">
         <div><b>🎨 Marca</b>Nombre «VocaTest»: Victor A. · Eslogan: Enid V. · Color y logo 🎓: Madison C.</div>
         <div><b>❓ Preguntas del test</b>Madison C., Enid V., Gabriel M., María A., Victor A. y Pedro H.</div>
-        <div><b>🧭 Carreras</b>Las 18 carreras de las 6 áreas: Elias C.</div>
+        <div><b>🧭 Carreras</b>Las 18 carreras base de las 6 áreas (✍️ en la app): Elias C. En la versión 1.1 se sumaron 4 más por área.</div>
         <div><b>📍 Universidades e institutos</b>Madison C., María A., Elias C. y Pedro H.</div>
         <div><b>🛡️ Ética y privacidad</b>Victor A.: no pedir datos personales, no hacer sentir menos a nadie por su economía, no dar datos sin fuente.</div>
         <div><b>📊 Prueba con usuarios</b>Aarón L.: 7 compañeros la probaron, 6 la terminaron. Mejora pedida: preguntas y opciones. ✅ Aplicada en esta versión.</div>
       </div>
       <div class="rowbtn"><button class="cta" data-go="test">Hacer el test ✨</button><a class="ghost" href="/">← Volver a la clase</a></div>
     </section>
+    </div>
   </main>
 </div>
 <div class="toast" id="toast"></div>
@@ -294,15 +327,22 @@ const Q=[
   {t:'¿Qué legado te gustaría dejar a las futuras generaciones?',by:'Madison C.',o:[['💊','Nuevos avances para cuidar la salud','sal'],['🚀','Empresas y oportunidades para otras personas','neg'],['🛠️','Inventos y herramientas que mejoren el futuro','tec'],['🌌','Descubrimientos que amplíen el conocimiento humano','cie']]}
 ];
 
-/* Carreras del tablero (Elias C.), con descripciones completas */
+/* Carreras: las 3 por área que eligió el salón (Elias C.) van primero (s:1) y se suman 4 más por área */
 const CAR={
-  tec:[['💻','Ingeniería de Sistemas','Desarrolla programas, aplicaciones y soluciones tecnológicas.'],['🤖','Inteligencia Artificial','Crea sistemas capaces de aprender, reconocer patrones y realizar tareas.'],['🦾','Ingeniería Mecatrónica','Diseña y construye robots y máquinas automatizadas.']],
-  sal:[['🥗','Nutrición','Estudia la alimentación y orienta sobre hábitos alimenticios saludables.'],['🧠','Psicología','Estudia el comportamiento, las emociones y los procesos mentales.'],['💊','Farmacia y Bioquímica','Estudia los medicamentos, sus componentes y sus efectos.']],
-  art:[['🛋️','Diseño de Interiores','Organiza y transforma espacios como habitaciones, oficinas y tiendas.'],['🖼️','Artes Plásticas y Visuales','Crea obras mediante pintura, escultura, dibujo y otras técnicas artísticas.'],['🎬','Dirección Audiovisual','Planifica y dirige películas, cortometrajes, videoclips y producciones audiovisuales.']],
-  neg:[['📊','Economía','Estudia cómo gestionar recursos, analizar mercados y tomar decisiones financieras.'],['🧮','Contabilidad','Registra, analiza y controla los ingresos, gastos y finanzas de una empresa.'],['🚚','Administración y Logística','Organiza el transporte, almacenamiento y distribución de productos.']],
-  soc:[['👥','Sociología','Analiza las estructuras, los grupos y las dinámicas de la sociedad.'],['⚖️','Derecho','Regula la convivencia social y resuelve conflictos mediante normas.'],['🗿','Antropología','Estudia las costumbres y la diversidad humana.']],
-  cie:[['🔭','Astronomía','Investiga los planetas, las estrellas, las galaxias y el universo.'],['🪨','Geología','Estudia la Tierra, las rocas, los minerales y los fenómenos naturales.'],['🐋','Biología Marina','Estudia los organismos y ecosistemas que habitan en mares y océanos.']]
+  tec:[['💻','Ingeniería de Sistemas','Desarrolla programas, aplicaciones y soluciones tecnológicas.',1],['🤖','Inteligencia Artificial','Crea sistemas capaces de aprender, reconocer patrones y realizar tareas.',1],['🦾','Ingeniería Mecatrónica','Diseña y construye robots y máquinas automatizadas.',1],
+    ['🛡️','Ciberseguridad','Protege redes, datos y sistemas de ataques y robos de información.'],['📡','Ingeniería de Telecomunicaciones','Diseña las redes que conectan internet, la telefonía y la televisión.'],['🔌','Ingeniería Electrónica','Crea circuitos y dispositivos, desde celulares hasta equipos médicos.'],['🎮','Desarrollo de Videojuegos','Programa y diseña juegos para consolas, computadoras y celulares.']],
+  sal:[['🥗','Nutrición','Estudia la alimentación y orienta sobre hábitos alimenticios saludables.',1],['🧠','Psicología','Estudia el comportamiento, las emociones y los procesos mentales.',1],['💊','Farmacia y Bioquímica','Estudia los medicamentos, sus componentes y sus efectos.',1],
+    ['🩺','Medicina Humana','Previene, diagnostica y trata las enfermedades de las personas.'],['💉','Enfermería','Cuida a los pacientes de cerca y acompaña su recuperación.'],['🦷','Odontología','Cuida la salud de los dientes, la boca y la sonrisa.'],['🏃','Terapia Física y Rehabilitación','Ayuda a recuperar el movimiento después de lesiones o cirugías.']],
+  art:[['🛋️','Diseño de Interiores','Organiza y transforma espacios como habitaciones, oficinas y tiendas.',1],['🖼️','Artes Plásticas y Visuales','Crea obras mediante pintura, escultura, dibujo y otras técnicas artísticas.',1],['🎬','Dirección Audiovisual','Planifica y dirige películas, cortometrajes, videoclips y producciones audiovisuales.',1],
+    ['🏛️','Arquitectura','Diseña casas, edificios y ciudades pensando en las personas.'],['🖌️','Diseño Gráfico','Crea logos, afiches, marcas y piezas para redes y apps.'],['🎵','Música','Compone, interpreta y produce canciones y obras musicales.'],['🧸','Animación Digital','Da vida a personajes y mundos en 2D y 3D para series y juegos.']],
+  neg:[['📊','Economía','Estudia cómo gestionar recursos, analizar mercados y tomar decisiones financieras.',1],['🧮','Contabilidad','Registra, analiza y controla los ingresos, gastos y finanzas de una empresa.',1],['🚚','Administración y Logística','Organiza el transporte, almacenamiento y distribución de productos.',1],
+    ['🏢','Administración de Empresas','Dirige equipos y negocios para que crezcan y funcionen bien.'],['📣','Marketing','Hace que la gente conozca y prefiera un producto o una marca.'],['🌐','Negocios Internacionales','Compra y vende productos entre países y abre nuevos mercados.'],['🏨','Turismo y Hotelería','Organiza viajes, hoteles y experiencias para visitantes.']],
+  soc:[['👥','Sociología','Analiza las estructuras, los grupos y las dinámicas de la sociedad.',1],['⚖️','Derecho','Regula la convivencia social y resuelve conflictos mediante normas.',1],['🗿','Antropología','Estudia las costumbres y la diversidad humana.',1],
+    ['🍎','Educación','Enseña y acompaña a niños y jóvenes en su aprendizaje.'],['🎙️','Ciencias de la Comunicación','Informa y cuenta historias en medios, redes, radio y TV.'],['🫂','Trabajo Social','Apoya a familias y comunidades para mejorar su calidad de vida.'],['🗳️','Ciencia Política','Estudia cómo funcionan el gobierno, las leyes y las elecciones.']],
+  cie:[['🔭','Astronomía','Investiga los planetas, las estrellas, las galaxias y el universo.',1],['🪨','Geología','Estudia la Tierra, las rocas, los minerales y los fenómenos naturales.',1],['🐋','Biología Marina','Estudia los organismos y ecosistemas que habitan en mares y océanos.',1],
+    ['🧬','Biología','Estudia los seres vivos, desde las células hasta los ecosistemas.'],['⚗️','Química','Investiga de qué están hechas las cosas y cómo se transforman.'],['🌱','Ingeniería Ambiental','Busca soluciones para cuidar el agua, el aire y los bosques.'],['🧫','Biotecnología','Usa células y organismos para crear medicinas, alimentos y materiales.']]
 };
+const NCAR=Object.values(CAR).reduce((n,l)=>n+l.length,0);
 
 /* Sedes del tablero, con fuentes oficiales corregidas */
 const SEDES=[
@@ -328,6 +368,7 @@ function go(v){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v||(v==='res'&&b.dataset.go==='home')));
   cur=v;
   if(v==='sedes')renderSedes();
+  $('#scr').scrollTop=0;
   const app=$('#app'); if(app.getBoundingClientRect().top<0)app.scrollIntoView({behavior:'smooth'});
 }
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);}});
@@ -362,7 +403,7 @@ function calc(){
   const orden=Object.keys(AREAS).sort((a,b)=>pct[b]-pct[a]||(pick[b]||0)-(pick[a]||0));
   RES={pct,orden,top:orden.slice(0,2)};
   try{localStorage.setItem('vocatest-ultimo',JSON.stringify({top:RES.top,t:Date.now()}));}catch(e){}
-  const msgs=['Analizando tus respuestas para darte las opciones que más se complementan con tus gustos…','Cruzando tus intereses con 18 carreras…','¡Listo! 🎉'];
+  const msgs=['Analizando tus respuestas para darte las opciones que más se complementan con tus gustos…',`Cruzando tus intereses con ${NCAR} carreras…`,'¡Listo! 🎉'];
   msgs.forEach((m,i)=>setTimeout(()=>$('#lt').textContent=m,i*900));
   setTimeout(()=>{renderRes();go('res');confetti();},2700);
 }
@@ -376,7 +417,7 @@ function renderRes(){
 }
 function carCard(k,c){
   const A=AREAS[k];
-  return `<div class="car" style="background:linear-gradient(135deg,${A.c[0]},${A.c[1]})"><span class="tag">💚 Me interesa</span><div class="ce">${c[0]}</div><div class="ca">${A.n}</div><h4>${esc(c[1])}</h4><p>${esc(c[2])}</p><div class="acts"><button data-v="no">👎 Descartar</button><button class="fav" data-v="si">💚 Me interesa</button></div></div>`;
+  return `<div class="car" style="background:linear-gradient(135deg,${A.c[0]},${A.c[1]})"><span class="tag">💚 Me interesa</span><div class="ce">${c[0]}</div><div class="ca">${A.n}${c[3]?' · ✍️ del salón':''}</div><h4>${esc(c[1])}</h4><p>${esc(c[2])}</p><div class="acts"><button data-v="no">👎 Descartar</button><button class="fav" data-v="si">💚 Me interesa</button></div></div>`;
 }
 $('#cars').addEventListener('click',e=>{
   const b=e.target.closest('button[data-v]');if(!b)return;const c=b.closest('.car');
@@ -421,10 +462,17 @@ function renderSedes(){
 }
 
 /* ---------- explorar ---------- */
-$('#explorar').innerHTML=Object.keys(AREAS).map(k=>`<div class="area-blk"><h4>${AREAS[k].e} ${AREAS[k].n}</h4><div class="mini">${CAR[k].map(c=>`<div><b>${c[0]} ${esc(c[1])}</b>${esc(c[2])}</div>`).join('')}</div></div>`).join('');
+$('#ncar').textContent=NCAR;
+$('#explorar').innerHTML=Object.keys(AREAS).map(k=>`<div class="area-blk"><h4>${AREAS[k].e} ${AREAS[k].n}</h4><div class="mini">${CAR[k].map(c=>`<div><b>${c[0]} ${esc(c[1])}${c[3]?' ✍️':''}</b>${esc(c[2])}</div>`).join('')}</div></div>`).join('');
 
 /* ---------- último resultado (solo en este equipo) ---------- */
 try{const u=JSON.parse(localStorage.getItem('vocatest-ultimo')||'null');if(u&&u.top&&AREAS[u.top[0]])$('#ultimo').innerHTML=`<p class="meta">La última vez en este equipo salió <b style="color:#fff">${AREAS[u.top[0]].e} ${AREAS[u.top[0]].n}</b>.</p>`;}catch(e){}
+
+/* ---------- reloj del teléfono ---------- */
+function reloj(){const d=new Date();$('#clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');}
+reloj();setInterval(reloj,20000);
+
+$('#huevo').addEventListener('click',e=>{$('#saludo').classList.add('on');e.target.textContent='🐣';burst(e.clientX,e.clientY,10);});
 
 /* ---------- efectos ---------- */
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2600);}
